@@ -136,45 +136,39 @@ document.addEventListener('DOMContentLoaded', function() {
 
         planCards.forEach(card => {
             const subject = card.querySelector('select').value;
-            const goal = card.querySelector('.goal-input').value.trim();
-            const situation = card.querySelector('.situation-input').value.trim();
-            const solution = card.querySelector('.solution-input').value.trim();
+            const goal = card.querySelector('.goal-input').value;
+            const situation = card.querySelector('.situation-input').value;
+            const solution = card.querySelector('.solution-input').value;
 
-            if (goal) goalLines.push(`⚪︎ ${subject}\n${goal}`);
-            if (situation) situationLines.push(`⚪︎ ${subject}\n${situation}`);
-            if (solution) solutionLines.push(`⚪︎ ${subject}\n${solution}`)
+            goalLines.push(`⚪︎ ${subject}\n${goal}`);
+            situationLines.push(`⚪︎ ${subject}\n${situation}`);
+            solutionLines.push(`⚪︎ ${subject}\n${solution}`);
         });
 
-        const homeworkReview = document.getElementById('homework-review').value.trim();
-        const testReview = document.getElementById('test-review').value.trim();
-        const eventsNotes = document.getElementById('events-notes').value.trim();
-        const otherNotes = document.getElementById('other-notes').value.trim();
+        const homeworkReview = document.getElementById('homework-review').value;
+        const testReview = document.getElementById('test-review').value;
+        const eventsNotes = document.getElementById('events-notes').value;
+        const otherNotes = document.getElementById('other-notes').value;
         
-        const reviewLines = [];
-        if (homeworkReview) reviewLines.push(`⚪︎ 生徒自身の振り返り\n${homeworkReview}`);
-        if (testReview) reviewLines.push(`⚪︎ 講師からのコメント\n${testReview}`);
+        const reviewLines = [
+            `⚪︎ 生徒自身の振り返り\n${homeworkReview}`,
+            `⚪︎ 講師からのコメント\n${testReview}`
+        ];
         
-        const notesLines = [];
-        if (eventsNotes) notesLines.push(`⚪︎ 行事・テスト等のイベント\n${eventsNotes}`);
-        if (otherNotes) notesLines.push(`⚪︎ その他\n${otherNotes}`);
+        const notesLines = [
+            `⚪︎ 行事・テスト等のイベント\n${eventsNotes}`,
+            `⚪︎ その他\n${otherNotes}`
+        ];
 
-        const reviewAndNotesSections = [];
-        if (reviewLines.length > 0) {
-            reviewAndNotesSections.push(
-                `【生徒自身の振り返り/講師からのコメント】\n${reviewLines.join('\n\n')}`
-            );
-        }
-        if (notesLines.length > 0) {
-            reviewAndNotesSections.push(`【特記事項】\n${notesLines.join('\n\n')}`);
-        }
-        if (reviewAndNotesSections.length > 0) {
-            const reviewAndNotesText = reviewAndNotesSections.join('\n\n');
-            outputContainer.appendChild(createBox('今回の特訓内容', [], reviewAndNotesText, true, ''));
-        }
+        const reviewAndNotesText = [
+            `【生徒自身の振り返り/講師からのコメント】\n${reviewLines.join('\n\n')}`,
+            `【特記事項】\n${notesLines.join('\n\n')}`
+        ].join('\n\n');
+        outputContainer.appendChild(createBox('今回の特訓内容', [], reviewAndNotesText, true, ''));
         
-        if (goalLines.length > 0) outputContainer.appendChild(createBox('もっとよくできる点・課題', goalLines, undefined, true, '【理想・目標】'));
-        if (situationLines.length > 0) outputContainer.appendChild(createBox('原因', situationLines, undefined, true, '【現状】'));
-        if (solutionLines.length > 0) outputContainer.appendChild(createBox('解決策・目標', solutionLines, undefined, true, '【具体的な行動・勉強法】'));
+        outputContainer.appendChild(createBox('もっとよくできる点・課題', goalLines, undefined, true, '【理想・目標】'));
+        outputContainer.appendChild(createBox('原因', situationLines, undefined, true, '【現状】'));
+        outputContainer.appendChild(createBox('解決策・目標', solutionLines, undefined, true, '【具体的な行動・勉強法】'));
         
         recordUsageLog(); // アクセスログを送信
     }
