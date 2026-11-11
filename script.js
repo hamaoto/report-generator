@@ -134,41 +134,60 @@ document.addEventListener('DOMContentLoaded', function() {
             situationLines = [],
             solutionLines = [];
 
+        function formatLine(label, value) {
+            return value.trim() ? `${label}\n${value}` : null;
+        }
+
         planCards.forEach(card => {
             const subject = card.querySelector('select').value;
             const goal = card.querySelector('.goal-input').value;
             const situation = card.querySelector('.situation-input').value;
             const solution = card.querySelector('.solution-input').value;
 
-            goalLines.push(`⚪︎ ${subject}\n${goal}`);
-            situationLines.push(`⚪︎ ${subject}\n${situation}`);
-            solutionLines.push(`⚪︎ ${subject}\n${solution}`);
+            const goalLine = formatLine(`⚪︎ ${subject}`, goal);
+            const situationLine = formatLine(`⚪︎ ${subject}`, situation);
+            const solutionLine = formatLine(`⚪︎ ${subject}`, solution);
+            if (goalLine) goalLines.push(goalLine);
+            if (situationLine) situationLines.push(situationLine);
+            if (solutionLine) solutionLines.push(solutionLine);
         });
 
         const homeworkReview = document.getElementById('homework-review').value;
         const testReview = document.getElementById('test-review').value;
         const eventsNotes = document.getElementById('events-notes').value;
         const otherNotes = document.getElementById('other-notes').value;
-        
-        const reviewLines = [
-            `⚪︎ 生徒自身の振り返り\n${homeworkReview}`,
-            `⚪︎ 講師からのコメント\n${testReview}`
-        ];
-        
-        const notesLines = [
-            `⚪︎ 行事・テスト等のイベント\n${eventsNotes}`,
-            `⚪︎ その他\n${otherNotes}`
-        ];
 
-        const reviewAndNotesText = [
-            `【生徒自身の振り返り/講師からのコメント】\n${reviewLines.join('\n\n')}`,
-            `【特記事項】\n${notesLines.join('\n\n')}`
-        ].join('\n\n');
-        outputContainer.appendChild(createBox('今回の特訓内容', [], reviewAndNotesText, true, ''));
-        
-        outputContainer.appendChild(createBox('もっとよくできる点・課題', goalLines, undefined, true, '【理想・目標】'));
-        outputContainer.appendChild(createBox('原因', situationLines, undefined, true, '【現状】'));
-        outputContainer.appendChild(createBox('解決策・目標', solutionLines, undefined, true, '【具体的な行動・勉強法】'));
+        const reviewLines = [
+            formatLine('⚪︎ 生徒自身の振り返り', homeworkReview),
+            formatLine('⚪︎ 講師からのコメント', testReview)
+        ].filter(Boolean);
+
+        const notesLines = [
+            formatLine('⚪︎ 行事・テスト等のイベント', eventsNotes),
+            formatLine('⚪︎ その他', otherNotes)
+        ].filter(Boolean);
+
+        const reviewAndNotesSections = [];
+        if (reviewLines.length) {
+            reviewAndNotesSections.push(`【生徒自身の振り返り/講師からのコメント】\n${reviewLines.join('\n\n')}`);
+        }
+        if (notesLines.length) {
+            reviewAndNotesSections.push(`【特記事項】\n${notesLines.join('\n\n')}`);
+        }
+        if (reviewAndNotesSections.length) {
+            const reviewAndNotesText = reviewAndNotesSections.join('\n\n');
+            outputContainer.appendChild(createBox('今回の特訓内容', [], reviewAndNotesText, true, ''));
+        }
+
+        if (goalLines.length) {
+            outputContainer.appendChild(createBox('もっとよくできる点・課題', goalLines, undefined, true, '【理想・目標】'));
+        }
+        if (situationLines.length) {
+            outputContainer.appendChild(createBox('原因', situationLines, undefined, true, '【現状】'));
+        }
+        if (solutionLines.length) {
+            outputContainer.appendChild(createBox('解決策・目標', solutionLines, undefined, true, '【具体的な行動・勉強法】'));
+        }
         
         recordUsageLog(); // アクセスログを送信
     }
