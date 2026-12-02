@@ -144,9 +144,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const situation = card.querySelector('.situation-input').value;
             const solution = card.querySelector('.solution-input').value;
 
-            const goalLine = formatLine(`⚪︎ ${subject}`, goal);
-            const situationLine = formatLine(`⚪︎ ${subject}`, situation);
-            const solutionLine = formatLine(`⚪︎ ${subject}`, solution);
+            const goalLine = formatLine(`○ ${subject}`, goal);
+            const situationLine = formatLine(`○ ${subject}`, situation);
+            const solutionLine = formatLine(`○ ${subject}`, solution);
             if (goalLine) goalLines.push(goalLine);
             if (situationLine) situationLines.push(situationLine);
             if (solutionLine) solutionLines.push(solutionLine);
@@ -158,13 +158,13 @@ document.addEventListener('DOMContentLoaded', function() {
         const otherNotes = document.getElementById('other-notes').value;
 
         const reviewLines = [
-            formatLine('⚪︎ 生徒自身の振り返り', homeworkReview),
-            formatLine('⚪︎ 講師からのコメント', testReview)
+            formatLine('○ 生徒自身の振り返り', homeworkReview),
+            formatLine('○ 講師からのコメント', testReview)
         ].filter(Boolean);
 
         const notesLines = [
-            formatLine('⚪︎ 行事・テスト等のイベント', eventsNotes),
-            formatLine('⚪︎ その他', otherNotes)
+            formatLine('○ 行事・テスト等のイベント', eventsNotes),
+            formatLine('○ その他', otherNotes)
         ].filter(Boolean);
 
         const reviewAndNotesSections = [];
