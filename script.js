@@ -194,7 +194,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // アクセスログを送信する関数
     function recordUsageLog() {
-        const gasUrl = 'https://script.google.com/macros/s/AKfycbycUXpyHuHlFImFPHY_RR0lszWgWnTZZIs2KgA-8Z7laJjS4H0LH4UvNuywg0XzXPkg/exec'; 
+        const gasUrl = 'https://script.google.com/macros/s/AKfycbycUXpyHuHlFImFPHY_RR0lszWgWnTZZIs2KgA-8Z7laJjS4H0LH4UvNuywg0XzXPkg/exec';
+        
+        // 連打防止：最後に送信してから何ミリ秒間は再送信しないか（例: 3分 = 180000ms）
+        const LOG_COOLDOWN_MS = 3 * 60 * 1000; 
+        const now = Date.now();
+        const lastLogTime = Number(localStorage.getItem('takeda_last_log_time') || 0);
+
+        // クールダウン期間内なら送信せずに終了
+        if (now - lastLogTime < LOG_COOLDOWN_MS) {
+            return;
+        }
+
+        // 送信時刻を記録（fetchの成功を待たずに先に更新して、連続クリックを即座にブロック）
+        localStorage.setItem('takeda_last_log_time', String(now));
 
         // 1. 端末を識別するIDをlocalStorageで管理（なければランダム生成）
         let deviceId = localStorage.getItem('takeda_device_id');
@@ -214,9 +227,13 @@ document.addEventListener('DOMContentLoaded', function() {
             method: 'POST',
             body: JSON.stringify(payload),
             headers: {
-                'Content-Type': 'text/plain' 
+                'Content-Type': 'text/plain'
             }
-        }).catch(e => console.error('ログ送信エラー:', e));
+        }).catch(e => {
+            console.error('ログ送信エラー:', e);
+            // 送信に失敗した場合だけ時刻を戻す（次回リトライできるように）
+            localStorage.setItem('takeda_last_log_time', String(lastLogTime));
+        });
     }
 
     // --- イベントリスナーと初期化処理 ---
